@@ -7,8 +7,8 @@ import 'package:window_manager/window_manager.dart';
 /// Desktop window lifecycle helper.
 ///
 /// Linux: closing the window hides the process so auto-update can continue.
-/// macOS: the native status item (menu bar) toggles the same window; closing
-/// also hides instead of quitting. Full AppIndicator tray on Linux still
+/// macOS: the app stays in the Dock; closing the window quits. The status item
+/// in the menu bar remains as a shortcut. Full AppIndicator tray on Linux still
 /// requires `libayatana-appindicator3-dev`.
 class TrayController with WindowListener {
   Future<void> init() async {
@@ -24,9 +24,8 @@ class TrayController with WindowListener {
     );
     await windowManager.waitUntilReadyToShow(options, () async {
       await windowManager.setTitle('Bing 4All');
-      if (Platform.isMacOS) {
-        await windowManager.setSkipTaskbar(true);
-      } else {
+      await windowManager.setSkipTaskbar(false);
+      if (Platform.isLinux) {
         await _setWindowIcon();
       }
       await windowManager.show();
@@ -57,6 +56,10 @@ class TrayController with WindowListener {
 
   @override
   void onWindowClose() async {
+    if (Platform.isMacOS) {
+      await windowManager.destroy();
+      return;
+    }
     await windowManager.hide();
   }
 

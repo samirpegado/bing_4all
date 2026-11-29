@@ -34,5 +34,5 @@ Use this file as a lightweight ADR log.
 
 - **Status**: accepted
 - **Context**: spec exige wallpaper nativo, monitores, login no arranque e app de menu bar
-- **Decision**: canal `bing_4all/macos` em Swift (`NSWorkspace`, `NSScreen`, `SMAppService`); LaunchAgent como fallback; `LSUIElement` + `NSStatusItem`; factories em `WallpaperPlatform`/`StartupPlatform`/`MonitorPlatform` escolhem Linux ou macOS
-- **Consequences**: UI continua sem comandos de SO; release macOS só após testes no workflow; sandbox desligado na distribuição GitHub (ad-hoc)
+- **Decision**: canal `bing_4all/macos` em Swift (`NSWorkspace`, `NSScreen`, `SMAppService`); LaunchAgent como fallback; app com ícone no Dock + `NSStatusItem` opcional; factories em `WallpaperPlatform`/`StartupPlatform`/`MonitorPlatform` escolhem Linux ou macOS
+- **Consequences**: UI continua sem comandos de SO; fechar a janela no macOS encerra o processo; release macOS só após testes no workflow; sandbox desligado na distribuição GitHub (ad-hoc)

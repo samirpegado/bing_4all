@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Planned
 - System tray (AppIndicator) on Linux
 
+## [1.1.2] - 2026-11-29
+
+### Changed
+- macOS shows in the Dock again; closing the window quits the app (menu bar icon kept as shortcut)
+
 ## [1.1.1] - 2026-11-29
 
 ### Fixed
@@ -47,7 +52,8 @@ First stable Linux release.
 
 Initial public scaffold and packaging pipeline (superseded by 1.0.0).
 
-[Unreleased]: https://github.com/samirpegado/bing_4all/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/samirpegado/bing_4all/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/samirpegado/bing_4all/releases/tag/v1.1.2
 [1.1.1]: https://github.com/samirpegado/bing_4all/releases/tag/v1.1.1
 [1.1.0]: https://github.com/samirpegado/bing_4all/releases/tag/v1.1.0
 [1.0.0]: https://github.com/samirpegado/bing_4all/releases/tag/v1.0.0

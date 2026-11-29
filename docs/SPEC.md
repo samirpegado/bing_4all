@@ -295,7 +295,7 @@ Recursos necessários:
 - `NSWorkspace.shared.setDesktopImageURL` para definir a imagem.
 - `NSScreen.screens` para enumerar monitores.
 - `SMAppService` para iniciar no login.
-- aplicativo do tipo menu bar, sem ícone permanente no Dock.
+- aplicativo com ícone no Dock; atalho opcional na barra de menus.
 
 O aplicativo deve testar troca de Spaces, monitores desconectados e retorno de suspensão.
 

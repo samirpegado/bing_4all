@@ -17,7 +17,7 @@ Consulta as imagens do dia, mostra créditos e permite aplicar como papel de par
 - Galeria das imagens recentes com pré-visualização
 - Aplicar / baixar (cache local)
 - Linux: GNOME e KDE (fallbacks XFCE / nitrogen)
-- macOS: papel de parede nativo e app na barra de menus
+- macOS: papel de parede nativo, ícone no Dock e atalho na barra de menus
 - Atualização automática diária e inicialização com o sistema
 - Configurações de mercado, tema, cache e monitores
 
@@ -57,7 +57,7 @@ xattr -dr com.apple.quarantine "/Applications/Bing 4All.app"   # se o Gatekeeper
 open "/Applications/Bing 4All.app"
 ```
 
-O app aparece na **barra de menus**. Clique no ícone para abrir o painel; clique com o botão direito para sair.
+O app aparece no **Dock**. Há também um ícone na barra de menus (atalho). Fechar a janela encerra o app.
 
 Na primeira abertura (assinatura ad-hoc), use **clique direito → Abrir**.
 

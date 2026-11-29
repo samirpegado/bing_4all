@@ -61,4 +61,4 @@ xattr -dr com.apple.quarantine "/Applications/Bing 4All.app"   # se o Gatekeeper
 open "/Applications/Bing 4All.app"
 ```
 
-O app vive na barra de menus. Clique no ícone para mostrar ou ocultar o painel; clique com o botão direito para sair.
+O app aparece no Dock. O ícone na barra de menus é um atalho; fechar a janela encerra o processo.

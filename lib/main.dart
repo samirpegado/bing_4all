@@ -32,7 +32,10 @@ Future<void> main() async {
   final tray = TrayController();
   if (Platform.isLinux || Platform.isMacOS) {
     await windowManager.ensureInitialized();
-    await windowManager.setPreventClose(true);
+    // Linux: hide on close (background auto-update). macOS: quit via Dock/window.
+    if (Platform.isLinux) {
+      await windowManager.setPreventClose(true);
+    }
     await tray.init();
   }
 

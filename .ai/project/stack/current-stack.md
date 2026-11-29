@@ -19,7 +19,7 @@ Document the real stack currently used by the repository.
 - Alvo: Linux (GNOME/KDE) e macOS 12+
 - Dependências: `flutter_riverpod`, `http`, `path_provider`, `window_manager`, `url_launcher`, `crypto`
 - Linux wallpaper: `gsettings` / `plasma-apply-wallpaperimage` / fallbacks XFCE/nitrogen
-- macOS wallpaper: `NSWorkspace.setDesktopImageURL` via Method Channel; menu bar (`LSUIElement`)
+- macOS wallpaper: `NSWorkspace.setDesktopImageURL` via Method Channel; Dock + status item opcional
 - Window lifecycle via `window_manager` (bandeja AppIndicator Linux pendente — ver `notes/linux-tray.md`)
 - State management: Riverpod
 - Spec: `docs/SPEC.md`
