@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 
+import 'macos/macos_startup_platform.dart';
+
 abstract class StartupPlatform {
   Future<bool> isEnabled();
   Future<void> setEnabled(bool enabled);
@@ -10,7 +12,11 @@ abstract class StartupPlatform {
   /// Installs the app icon into the user icon theme (Linux).
   Future<void> installIcon();
 
-  static StartupPlatform create() => LinuxStartupPlatform();
+  static StartupPlatform create() {
+    if (Platform.isMacOS) return MacosStartupPlatform();
+    if (Platform.isLinux) return LinuxStartupPlatform();
+    return LinuxStartupPlatform();
+  }
 }
 
 /// XDG autostart (.desktop) for Linux.

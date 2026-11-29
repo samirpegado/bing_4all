@@ -16,9 +16,10 @@ Document the real stack currently used by the repository.
 
 ## Decisions and notes
 
-- Alvo v1: Linux (GNOME/KDE); macOS na v2
+- Alvo: Linux (GNOME/KDE) e macOS 12+
 - Dependências: `flutter_riverpod`, `http`, `path_provider`, `window_manager`, `url_launcher`, `crypto`
 - Linux wallpaper: `gsettings` / `plasma-apply-wallpaperimage` / fallbacks XFCE/nitrogen
-- Window lifecycle Linux via `window_manager` (bandeja AppIndicator pendente — ver `notes/linux-tray.md`)
+- macOS wallpaper: `NSWorkspace.setDesktopImageURL` via Method Channel; menu bar (`LSUIElement`)
+- Window lifecycle via `window_manager` (bandeja AppIndicator Linux pendente — ver `notes/linux-tray.md`)
 - State management: Riverpod
 - Spec: `docs/SPEC.md`

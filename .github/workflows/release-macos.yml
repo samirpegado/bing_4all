@@ -1,0 +1,139 @@
+name: Release macOS package
+
+# Só publica depois de analyze + test no runner macOS.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      skip_publish:
+        description: 'Só buildar artefatos (não publicar release)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-build-release:
+    name: Test, build zip, release
+    runs-on: macos-latest
+    timeout-minutes: 75
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Enable macOS desktop (universal, com x86_64)
+        run: |
+          flutter config --enable-macos-desktop
+          flutter config --no-enable-macos-arm64-only
+
+      - name: Resolve version from tag / pubspec
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          pubspec_version="$(grep -E '^version:' pubspec.yaml | head -1 | awk '{print $2}')"
+          version="${pubspec_version%%+*}"
+          if [[ "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
+            tag="${GITHUB_REF_NAME}"
+            tag_version="${tag#v}"
+            if [[ "$tag_version" != "$version" ]]; then
+              echo "Aviso: tag $tag != pubspec $version (usando tag para o nome do release)"
+            fi
+            version="$tag_version"
+          else
+            tag="v${version}"
+          fi
+          {
+            echo "version=${version}"
+            echo "tag=${tag}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Analyze
+        run: |
+          flutter pub get
+          flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      - name: Build macOS package
+        run: |
+          chmod +x scripts/build_macos_package.sh
+          ./scripts/build_macos_package.sh
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-package-${{ steps.meta.outputs.version }}
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS-macos
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: >-
+          github.event_name == 'push' ||
+          (github.event_name == 'workflow_dispatch' && inputs.skip_publish == false)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          notes="$(mktemp)"
+          cat > "$notes" <<EOF
+          ## Bing 4All ${VERSION}
+
+          Pacote macOS (testado com \`flutter analyze\` e \`flutter test\` neste workflow):
+
+          | Arquivo | Plataforma |
+          |---------|------------|
+          | \`bing-4all-${VERSION}-macos-universal.zip\` | macOS 12+ — Apple Silicon **e** Intel / Hackintosh AMD (x86_64) |
+
+          O build falha se a fatia \`x86_64\` estiver ausente (necessário no Ryzen/Hackintosh e Macs Intel).
+
+          ### Instalação
+
+          1. Extraia o zip e mova \`bing_4all.app\` para **Aplicativos**.
+          2. Na primeira abertura, use **clique direito → Abrir** (assinatura ad-hoc).
+          3. O app aparece na **barra de menus**. Clique para abrir o painel.
+
+          **Hackintosh / Mac Intel:** use o zip \`universal\` (ou qualquer build com fatia x86_64). Não há binário AMD separado — o macOS em Ryzen executa x86_64.
+
+          Pacotes Linux saem do workflow \`release-linux.yml\` na mesma tag.
+          Confira integridade com \`SHA256SUMS-macos\`.
+          EOF
+
+          assets=(dist/*.zip dist/SHA256SUMS-macos)
+
+          prerelease_args=()
+          latest_args=(--latest)
+          if [[ "$VERSION" == *-* ]]; then
+            prerelease_args=(--prerelease)
+            latest_args=()
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${assets[@]}" --clobber
+          else
+            gh release create "$TAG" "${assets[@]}" \
+              --title "Bing 4All ${VERSION}" \
+              --notes-file "$notes" \
+              "${prerelease_args[@]}" "${latest_args[@]}"
+          fi

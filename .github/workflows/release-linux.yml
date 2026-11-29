@@ -106,6 +106,8 @@ jobs:
           | \`bing-4all-${VERSION}-*.rpm\` | Fedora / RHEL / openSUSE |
           | \`bing-4all-${VERSION}-linux-x64.tar.gz\` | Qualquer (portável / Arch) |
 
+          Pacote macOS universal (workflow \`release-macos.yml\`, após testes): \`bing-4all-${VERSION}-macos-universal.zip\` (arm64 + x86_64).
+
           ### Instalação rápida
 
           **Debian/Ubuntu**

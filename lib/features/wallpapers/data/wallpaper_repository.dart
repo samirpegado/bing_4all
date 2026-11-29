@@ -62,7 +62,7 @@ class WallpaperRepository {
         final uri = Uri.parse(url);
         _http.allowHost(uri.host);
         final bytes = await _http.getImageBytes(uri);
-        return _cache.store(
+        return await _cache.store(
           wallpaper: wallpaper.copyWith(imageUrl: url),
           bytes: bytes,
         );

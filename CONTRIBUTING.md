@@ -5,7 +5,7 @@ Thanks for helping improve Bing 4All.
 ## Before you start
 
 - Read [`docs/SPEC.md`](docs/SPEC.md) for product and architecture intent.
-- Linux is the supported target for v1; macOS is planned for v2.
+- Linux (GNOME/KDE) and macOS 12+ are supported.
 - Keep changes small and reviewable.
 
 ## Development setup
@@ -17,7 +17,7 @@ sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev
 flutter pub get
 flutter analyze
 flutter test
-flutter run -d linux
+flutter run -d linux    # or: flutter run -d macos
 ```
 
 ## Branch & commits
@@ -38,9 +38,10 @@ flutter run -d linux
 
 ```bash
 ./scripts/build_linux_packages.sh
+./scripts/build_macos_package.sh
 ```
 
-See [`linux/packaging/README.md`](linux/packaging/README.md).
+See [`linux/packaging/README.md`](linux/packaging/README.md) and [`macos/packaging/README.md`](macos/packaging/README.md).
 
 ## Reporting issues
 

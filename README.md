@@ -1,6 +1,6 @@
 # Bing 4All
 
-Cliente desktop **Linux** (não oficial) para wallpapers diários do Bing.
+Cliente desktop **Linux e macOS** (não oficial) para wallpapers diários do Bing.
 
 Consulta as imagens do dia, mostra créditos e permite aplicar como papel de parede — sem anúncios, sem telemetria e sem conta.
 
@@ -8,18 +8,18 @@ Consulta as imagens do dia, mostra créditos e permite aplicar como papel de par
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black)
-![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)
+![Platform](https://img.shields.io/badge/platform-macOS-000000?logo=apple&logoColor=white)
+![License](https://img.shields.io/badge/license-GPL--3.0--or-later-blue)
 
-## Recursos (v0.1)
+## Recursos
 
 - Endpoint principal do Bing + fallback automático
 - Galeria das imagens recentes com pré-visualização
 - Aplicar / baixar (cache local)
-- GNOME e KDE (fallbacks XFCE / nitrogen)
-- Atualização automática diária e autostart (XDG)
+- Linux: GNOME e KDE (fallbacks XFCE / nitrogen)
+- macOS: papel de parede nativo e app na barra de menus
+- Atualização automática diária e inicialização com o sistema
 - Configurações de mercado, tema, cache e monitores
-
-macOS (menu bar) fica para a **v2**.
 
 ## Instalação
 
@@ -46,24 +46,32 @@ cd bing-4all-*-linux-x64
 # ou: ./install.sh   # instala em ~/.local
 ```
 
-Depois: abra **Bing 4All** no menu ou rode `bing-4all`.
+### macOS
+
+O release é **universal** (`arm64` + `x86_64`): Apple Silicon, Mac Intel e Hackintosh AMD (Ryzen usa a fatia x86_64).
+
+```bash
+unzip bing-4all-*-macos-universal.zip
+# mova bing_4all.app para /Applications
+xattr -dr com.apple.quarantine /Applications/bing_4all.app   # se o Gatekeeper bloquear
+open /Applications/bing_4all.app
+```
+
+O app aparece na **barra de menus**. Clique no ícone para abrir o painel; clique com o botão direito para sair.
+
+Na primeira abertura (assinatura ad-hoc), use **clique direito → Abrir**.
 
 ## Desenvolvimento
 
 ### Pré-requisitos
 
-- [Flutter](https://docs.flutter.dev/get-started/install/linux) (channel stable)
-- Linux com GTK 3
-
-```bash
-sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev
-```
-
-### Rodar
+- [Flutter](https://docs.flutter.dev/get-started/install) (channel stable)
+- Linux: GTK 3 — `sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev`
+- macOS: Xcode com Command Line Tools
 
 ```bash
 flutter pub get
-flutter run -d linux
+flutter run -d linux    # ou: flutter run -d macos
 ```
 
 ### Testes e análise
@@ -77,20 +85,22 @@ flutter test
 
 ```bash
 ./scripts/build_linux_packages.sh
+./scripts/build_macos_package.sh
 ```
 
-Gera `.deb`, `.rpm` (se `rpmbuild` estiver instalado), `.tar.gz` e `SHA256SUMS` em `dist/`.  
-Detalhes: [`linux/packaging/README.md`](linux/packaging/README.md).
+Linux: detalhes em [`linux/packaging/README.md`](linux/packaging/README.md).  
+macOS: detalhes em [`macos/packaging/README.md`](macos/packaging/README.md).
 
 ### Publicar release
 
 ```bash
 # atualize version em pubspec.yaml, commit, então:
-git tag -a v0.1.0 -m "Bing 4All 0.1.0"
-git push origin v0.1.0
+git tag -a v1.1.0 -m "Bing 4All 1.1.0"
+git push origin v1.1.0
 ```
 
-O workflow [`.github/workflows/release-linux.yml`](.github/workflows/release-linux.yml) publica os artefatos na GitHub Release.
+- [`.github/workflows/release-linux.yml`](.github/workflows/release-linux.yml) publica `.deb` / `.rpm` / `.tar.gz`
+- [`.github/workflows/release-macos.yml`](.github/workflows/release-macos.yml) roda analyze + test e **só então** publica o zip macOS
 
 ## Arquitetura
 
@@ -102,7 +112,7 @@ lib/
 │   ├── wallpapers/
 │   ├── settings/
 │   └── tray/
-└── platform/      # adapters Linux (wallpaper, startup, monitors)
+└── platform/      # adapters Linux e macOS (wallpaper, startup, monitors)
 ```
 
 Spec completa: [`docs/SPEC.md`](docs/SPEC.md).

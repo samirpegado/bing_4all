@@ -16,3 +16,4 @@
 - Respeitar `wp=false` no fallback (não oferecer download/aplicação)
 - Preferir UHD; validar HTTP status e `Content-Type` (`image/jpeg|png|webp`) antes de salvar
 - Plataforma: `WallpaperPlatform`, `StartupPlatform`, `MonitorPlatform`
+- macOS (canal `bing_4all/macos`): `NSWorkspace.setDesktopImageURL`, `NSScreen.screens`, `SMAppService` / LaunchAgent, menu bar (`NSStatusItem`)

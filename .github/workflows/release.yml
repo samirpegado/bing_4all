@@ -1,7 +1,7 @@
 name: Release blueprint zip
 
 # Empacota o blueprint de IA (não os binários do app).
-# Pacotes Linux do Bing 4All: ver release-linux.yml (tags v*).
+# Pacotes do Bing 4All: release-linux.yml e release-macos.yml (tags v*).
 on:
   workflow_dispatch:
 

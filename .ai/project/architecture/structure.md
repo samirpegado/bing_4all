@@ -59,4 +59,4 @@ lib/
 └── main.dart
 ```
 
-macOS runner existe no scaffold, mas aplicação de wallpaper/menu bar fica para v2.
+macOS: runner + `MacosBridge.swift` (Method Channel), adapters em `lib/platform/macos/`, menu bar nativo.

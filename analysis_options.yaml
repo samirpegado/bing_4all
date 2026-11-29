@@ -1,1 +1,10 @@
+analyzer:
+  exclude:
+    - build/**
+    - web/**
+    - macos/**
+    - linux/**
+  errors:
+    # Flutter 3.50+ deprecates material.dart in favor of material_ui; migrate later.
+    deprecated_member_use: ignore
 include: package:flutter_lints/flutter.yaml

@@ -25,7 +25,14 @@ Use this file as a lightweight ADR log.
 
 ## ADR-0004 - Linux-first, macOS na v2
 
-- **Status**: accepted
+- **Status**: superseded
 - **Context**: acelerar MVP utilizável; integração nativa macOS (menu bar, Method Channels) exige esforço separado
 - **Decision**: v1 foca Linux (GNOME/KDE + fallbacks); macOS fica para v2
 - **Consequences**: `WallpaperPlatform.create()` usa implementação Linux; bandeja via `tray_manager`/`window_manager`; autostart via XDG `.desktop`
+
+## ADR-0005 - macOS via Method Channel e menu bar
+
+- **Status**: accepted
+- **Context**: spec exige wallpaper nativo, monitores, login no arranque e app de menu bar
+- **Decision**: canal `bing_4all/macos` em Swift (`NSWorkspace`, `NSScreen`, `SMAppService`); LaunchAgent como fallback; `LSUIElement` + `NSStatusItem`; factories em `WallpaperPlatform`/`StartupPlatform`/`MonitorPlatform` escolhem Linux ou macOS
+- **Consequences**: UI continua sem comandos de SO; release macOS só após testes no workflow; sandbox desligado na distribuição GitHub (ad-hoc)

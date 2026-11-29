@@ -4,13 +4,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:window_manager/window_manager.dart';
 
-/// Linux window lifecycle helper.
+/// Desktop window lifecycle helper.
 ///
-/// Full system-tray (AppIndicator) requires `libayatana-appindicator3-dev`
-/// and will return in a follow-up once the host package is available.
+/// Linux: closing the window hides the process so auto-update can continue.
+/// macOS: the native status item (menu bar) toggles the same window; closing
+/// also hides instead of quitting. Full AppIndicator tray on Linux still
+/// requires `libayatana-appindicator3-dev`.
 class TrayController with WindowListener {
   Future<void> init() async {
-    if (kIsWeb || !Platform.isLinux) return;
+    if (kIsWeb || !(Platform.isLinux || Platform.isMacOS)) return;
 
     await windowManager.ensureInitialized();
     const options = WindowOptions(
@@ -18,10 +20,15 @@ class TrayController with WindowListener {
       minimumSize: Size(380, 560),
       center: true,
       title: 'Bing 4All',
+      skipTaskbar: false,
     );
     await windowManager.waitUntilReadyToShow(options, () async {
       await windowManager.setTitle('Bing 4All');
-      await _setWindowIcon();
+      if (Platform.isMacOS) {
+        await windowManager.setSkipTaskbar(true);
+      } else {
+        await _setWindowIcon();
+      }
       await windowManager.show();
       await windowManager.focus();
     });
@@ -30,7 +37,6 @@ class TrayController with WindowListener {
   }
 
   Future<void> _setWindowIcon() async {
-    // Prefer absolute packaged icon; fall back to Flutter asset path.
     const candidates = <String>[
       '/usr/share/bing-4all/data/app_icon.png',
       '/usr/share/icons/hicolor/128x128/apps/bing-4all.png',
@@ -39,8 +45,6 @@ class TrayController with WindowListener {
     for (final path in candidates) {
       if (await File(path).exists()) {
         try {
-          // window_manager joins with data/flutter_assets unless absolute.
-          // Absolute paths still work on Linux after join semantics reset.
           await windowManager.setIcon(path);
           return;
         } catch (_) {}
@@ -53,7 +57,6 @@ class TrayController with WindowListener {
 
   @override
   void onWindowClose() async {
-    // Keep process alive for background auto-update; hide instead of quit.
     await windowManager.hide();
   }
 

@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- macOS app: wallpaper via `NSWorkspace`, menu bar status item, login item (`SMAppService` + LaunchAgent)
+- GitHub Actions workflow `release-macos.yml` (analyze + test, then zip / GitHub Release)
+- CI job de analyze/test no runner macOS
+- Pacote macOS universal (`arm64` + `x86_64`) para Apple Silicon, Mac Intel e Hackintosh AMD
+
 ### Planned
 - System tray (AppIndicator) on Linux
-- macOS menu bar support (v2)
 
 ## [1.0.0] - 2026-08-10
 

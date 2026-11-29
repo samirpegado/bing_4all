@@ -30,7 +30,7 @@ Future<void> main() async {
   await container.read(settingsProvider.notifier).load();
 
   final tray = TrayController();
-  if (Platform.isLinux) {
+  if (Platform.isLinux || Platform.isMacOS) {
     await windowManager.ensureInitialized();
     await windowManager.setPreventClose(true);
     await tray.init();

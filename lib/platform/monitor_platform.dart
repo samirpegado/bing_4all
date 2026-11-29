@@ -1,3 +1,7 @@
+import 'dart:io';
+
+import 'macos/macos_monitor_platform.dart';
+
 class MonitorInfo {
   const MonitorInfo({
     required this.id,
@@ -13,7 +17,10 @@ class MonitorInfo {
 abstract class MonitorPlatform {
   Future<List<MonitorInfo>> listMonitors();
 
-  static MonitorPlatform create() => const LinuxMonitorPlatform();
+  static MonitorPlatform create() {
+    if (Platform.isMacOS) return MacosMonitorPlatform();
+    return const LinuxMonitorPlatform();
+  }
 }
 
 class LinuxMonitorPlatform implements MonitorPlatform {

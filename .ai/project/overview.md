@@ -4,7 +4,7 @@
 
 - **Project name**: `bing_4all`
 - **Internal codename**: `bing_4all`
-- **Repository purpose**: App desktop Flutter (Linux/macOS) para consultar imagens diárias do Bing, exibir metadados e aplicá-las como papel de parede
+- **Repository purpose**: App desktop Flutter (Linux e macOS) para consultar imagens diárias do Bing, exibir metadados e aplicá-las como papel de parede
 - **Primary team / squad**: Samir (projeto pessoal / open source)
 - **Primary stakeholders**: mantenedor do repositório e contribuidores públicos
 - **Primary users**: usuários de desktop Linux (GNOME/KDE) e macOS que querem o wallpaper diário do Bing sem o cliente oficial

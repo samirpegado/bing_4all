@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -99,9 +101,11 @@ class SettingsPage extends ConsumerWidget {
           TextFormField(
             key: ValueKey('download-${settings.downloadDirectory}'),
             initialValue: settings.downloadDirectory,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               labelText: 'Diretório para imagens salvas',
-              hintText: '/home/usuario/Imagens/bing_4all',
+              hintText: Platform.isMacOS
+                  ? '/Users/usuario/Pictures/bing_4all'
+                  : '/home/usuario/Imagens/bing_4all',
             ),
             onChanged: (value) =>
                 controller.update((s) => s.copyWith(downloadDirectory: value)),

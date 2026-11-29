@@ -9,7 +9,6 @@
   "product": {
     "name": "bing_4all",
     "license_preferred": "GPL-3.0-or-later",
-    "platforms_mvp": ["linux-gnome", "linux-kde"],
-    "platforms_v2": ["macos"]
+    "platforms_mvp": ["linux-gnome", "linux-kde", "macos"]
   }
 }

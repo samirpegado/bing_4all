@@ -29,7 +29,7 @@ git tag -a v0.1.0 -m "Bing 4All 0.1.0"
 git push origin v0.1.0
 ```
 
-4. O workflow [`.github/workflows/release-linux.yml`](../../.github/workflows/release-linux.yml) sobe Flutter, gera os pacotes e cria a **GitHub Release** com os arquivos anexados.
+4. O workflow [`.github/workflows/release-linux.yml`](../../.github/workflows/release-linux.yml) sobe Flutter, gera os pacotes e cria a **GitHub Release** com os arquivos anexados. O zip macOS sai de [`.github/workflows/release-macos.yml`](../../.github/workflows/release-macos.yml) **depois** de analyze + test.
 
 ### Manual (sem CI)
 

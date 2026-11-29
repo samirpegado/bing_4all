@@ -1,7 +1,7 @@
 # Bing 4All — especificação
 
 Spec de produto do cliente desktop não oficial **Bing 4All**.  
-**v1 = Linux** (GNOME/KDE). **macOS = v2**.
+**v1 = Linux** (GNOME/KDE). **macOS = v2 (implementado)**.
 
 ## 1. Visão geral
 

@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   analyze-and-test:
-    name: Analyze & test
+    name: Analyze & test (Linux)
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -34,3 +34,27 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
+
+  analyze-and-test-macos:
+    name: Analyze, test & compile (macOS)
+    runs-on: macos-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter config --enable-macos-desktop
+      - run: flutter config --no-enable-macos-arm64-only
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - name: Compile macOS release (universal)
+        run: |
+          flutter build macos --release
+          lipo -archs build/macos/Build/Products/Release/bing_4all.app/Contents/MacOS/bing_4all | tee /tmp/bing4all-archs.txt
+          grep -q x86_64 /tmp/bing4all-archs.txt
