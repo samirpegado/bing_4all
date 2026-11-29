@@ -56,5 +56,5 @@ jobs:
       - name: Compile macOS release (universal)
         run: |
           flutter build macos --release
-          lipo -archs build/macos/Build/Products/Release/bing_4all.app/Contents/MacOS/bing_4all | tee /tmp/bing4all-archs.txt
+          lipo -archs "build/macos/Build/Products/Release/Bing 4All.app/Contents/MacOS/Bing 4All" | tee /tmp/bing4all-archs.txt
           grep -q x86_64 /tmp/bing4all-archs.txt

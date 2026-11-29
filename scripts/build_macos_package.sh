@@ -21,11 +21,17 @@ flutter pub get
 # desde que macos-arm64-only esteja off e Release.xcconfig não exclua x86_64.
 flutter build macos --release
 
-app_path="build/macos/Build/Products/Release/bing_4all.app"
-binary="$app_path/Contents/MacOS/bing_4all"
+app_path="build/macos/Build/Products/Release/Bing 4All.app"
+binary="$app_path/Contents/MacOS/Bing 4All"
 if [[ ! -d "$app_path" || ! -f "$binary" ]]; then
-  echo "Build não gerou $binary" >&2
-  exit 1
+  # Fallback se PRODUCT_NAME antigo ainda estiver no projeto local.
+  if [[ -d "build/macos/Build/Products/Release/bing_4all.app" ]]; then
+    app_path="build/macos/Build/Products/Release/bing_4all.app"
+    binary="$app_path/Contents/MacOS/bing_4all"
+  else
+    echo "Build não gerou $app_path" >&2
+    exit 1
+  fi
 fi
 
 archs="$(lipo -archs "$binary" 2>/dev/null || true)"

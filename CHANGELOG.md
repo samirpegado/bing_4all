@@ -7,14 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Added
-- macOS app: wallpaper via `NSWorkspace`, menu bar status item, login item (`SMAppService` + LaunchAgent)
-- GitHub Actions workflow `release-macos.yml` (analyze + test, then zip / GitHub Release)
-- CI job de analyze/test no runner macOS
-- Pacote macOS universal (`arm64` + `x86_64`) para Apple Silicon, Mac Intel e Hackintosh AMD
-
 ### Planned
 - System tray (AppIndicator) on Linux
+
+## [1.1.1] - 2026-11-29
+
+### Fixed
+- macOS display name is now `Bing 4All` (was `bing_4all`)
+- macOS app icon uses the brand asset (was Flutter default)
+
+## [1.1.0] - 2026-11-29
+
+### Added
+- macOS app: wallpaper via `NSWorkspace`, menu bar status item, login item (`SMAppService` + LaunchAgent)
+- Universal macOS package (`arm64` + `x86_64`) for Apple Silicon, Intel, and AMD Hackintosh
+- GitHub Actions workflow `release-macos.yml` (analyze + test, then zip / GitHub Release)
+- CI job de analyze/test/compile no runner macOS
 
 ## [1.0.0] - 2026-08-10
 
@@ -39,6 +47,8 @@ First stable Linux release.
 
 Initial public scaffold and packaging pipeline (superseded by 1.0.0).
 
-[Unreleased]: https://github.com/samirpegado/bing_4all/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/samirpegado/bing_4all/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/samirpegado/bing_4all/releases/tag/v1.1.1
+[1.1.0]: https://github.com/samirpegado/bing_4all/releases/tag/v1.1.0
 [1.0.0]: https://github.com/samirpegado/bing_4all/releases/tag/v1.0.0
 [0.1.0]: https://github.com/samirpegado/bing_4all/releases/tag/v0.1.0

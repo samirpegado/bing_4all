@@ -52,9 +52,9 @@ O release é **universal** (`arm64` + `x86_64`): Apple Silicon, Mac Intel e Hack
 
 ```bash
 unzip bing-4all-*-macos-universal.zip
-# mova bing_4all.app para /Applications
-xattr -dr com.apple.quarantine /Applications/bing_4all.app   # se o Gatekeeper bloquear
-open /Applications/bing_4all.app
+# mova "Bing 4All.app" para /Applications
+xattr -dr com.apple.quarantine "/Applications/Bing 4All.app"   # se o Gatekeeper bloquear
+open "/Applications/Bing 4All.app"
 ```
 
 O app aparece na **barra de menus**. Clique no ícone para abrir o painel; clique com o botão direito para sair.

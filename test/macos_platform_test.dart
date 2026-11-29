@@ -101,7 +101,7 @@ void main() {
       final startup = MacosStartupPlatform(
         channel: channel,
         homeDirectory: home.path,
-        executablePath: '/Applications/bing_4all.app/Contents/MacOS/bing_4all',
+        executablePath: '/Applications/Bing 4All.app/Contents/MacOS/Bing 4All',
         run: (exe, args) async {
           calls.add([exe, ...args]);
           return ProcessResult(0, 0, '', '');
@@ -113,7 +113,7 @@ void main() {
       expect(await startup.launchAgentFile.exists(), isTrue);
       final plist = await startup.launchAgentFile.readAsString();
       expect(plist, contains(MacosStartupPlatform.launchAgentLabel));
-      expect(plist, contains('/Applications/bing_4all.app/Contents/MacOS/bing_4all'));
+      expect(plist, contains('/Applications/Bing 4All.app/Contents/MacOS/Bing 4All'));
       expect(calls.first.first, 'launchctl');
       expect(calls.first, contains('load'));
     });

@@ -48,7 +48,7 @@ Ou localmente (com Xcode):
 
 ```bash
 ./scripts/build_macos_package.sh
-lipo -archs build/macos/Build/Products/Release/bing_4all.app/Contents/MacOS/bing_4all
+lipo -archs "build/macos/Build/Products/Release/Bing 4All.app/Contents/MacOS/Bing 4All"
 # esperado: x86_64 arm64
 ```
 
@@ -56,9 +56,9 @@ lipo -archs build/macos/Build/Products/Release/bing_4all.app/Contents/MacOS/bing
 
 ```bash
 unzip bing-4all-*-macos-universal.zip
-# arraste bing_4all.app para /Applications
-xattr -dr com.apple.quarantine /Applications/bing_4all.app   # se o Gatekeeper bloquear
-open /Applications/bing_4all.app
+# arraste "Bing 4All.app" para /Applications
+xattr -dr com.apple.quarantine "/Applications/Bing 4All.app"   # se o Gatekeeper bloquear
+open "/Applications/Bing 4All.app"
 ```
 
 O app vive na barra de menus. Clique no ícone para mostrar ou ocultar o painel; clique com o botão direito para sair.
